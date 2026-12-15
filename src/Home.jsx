@@ -39,7 +39,7 @@ function Home() {
       {/* HERO SECTION */}
       <section className="food-hero">
         <div className="hero-content">
-          <span className="hero-label">WELCOME TO FOODIEHUB</span>
+          <span className="hero-label">WELCOME TO FOODIECHANGE</span>
 
           <h1>
             Delicious Food,<br />
