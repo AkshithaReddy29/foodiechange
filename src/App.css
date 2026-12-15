@@ -1,0 +1,357 @@
+
+/* =========================
+   GLOBAL STYLES
+========================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+/* =========================
+   FOODIEHUB NAVIGATION BAR
+========================= */
+
+.navbar {
+  background: #176b36;
+  color: white;
+  padding: 18px 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo h2 {
+  color: white;
+  margin: 0;
+}
+
+.logo h2 span {
+  color: #ffcf70;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: #ffcf70;
+}
+
+.nav-tagline {
+  color: white;
+  font-size: 14px;
+}
+
+/* =========================
+   CART PAGE
+========================= */
+
+.cart-page {
+  width: 100%;
+  min-height: 80vh;
+  padding: 30px 4%;
+  background: #f3fff5;
+  text-align: center;
+}
+
+/* CART HEADER */
+
+.cart-header {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+}
+
+.cart-heading {
+  color: #176b36;
+  font-size: 32px;
+  margin: 0;
+  text-align: left;
+}
+
+/* CLEAR CART BUTTON */
+
+.clear-cart-btn {
+  background: #333;
+  color: white;
+  border: none;
+  padding: 11px 20px;
+  border-radius: 7px;
+  font-size: 15px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: 0.3s;
+}
+
+.clear-cart-btn:hover {
+  background: #111;
+}
+
+/* EMPTY CART */
+
+.empty-cart {
+  width: 100%;
+  padding: 35px 15px;
+  margin: 25px auto;
+  background: white;
+  border-radius: 12px;
+}
+
+.empty-cart h2 {
+  color: #176b36;
+  font-size: 24px;
+}
+
+/* =========================
+   CART ITEMS GRID
+========================= */
+
+.cart-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* INDIVIDUAL CART CARD */
+
+.cart-card {
+  background: white;
+  padding: 18px 12px;
+  border-radius: 13px;
+  box-shadow: 0 3px 10px #00000015;
+  text-align: center;
+  min-width: 0;
+  transition: transform 0.3s ease;
+}
+
+.cart-card:hover {
+  transform: translateY(-3px);
+}
+
+.cart-card h2 {
+  color: #176b36;
+  font-size: 20px;
+  margin: 5px 0 10px;
+  overflow-wrap: anywhere;
+}
+
+.cart-price {
+  color: #555;
+  font-size: 15px;
+  margin: 8px 0;
+}
+
+/* =========================
+   QUANTITY CONTROLS
+========================= */
+
+.quantity-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 14px 0;
+}
+
+.quantity {
+  font-size: 19px;
+  font-weight: bold;
+  min-width: 22px;
+}
+
+.quantity-btn {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 6px;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.increment-btn {
+  background: #218838;
+}
+
+.decrement-btn {
+  background: #dc3545;
+}
+
+.quantity-btn:hover {
+  opacity: 0.8;
+  transform: scale(1.08);
+}
+
+/* ITEM SUBTOTAL */
+
+.item-total {
+  color: #176b36;
+  font-size: 17px;
+  margin: 13px 0;
+}
+
+/* REMOVE BUTTON */
+
+.remove-btn {
+  background: #dc3545;
+  color: white;
+  border: none;
+  padding: 9px 16px;
+  border-radius: 6px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.remove-btn:hover {
+  background: #b02a37;
+}
+
+/* =========================
+   TOTAL AMOUNT
+========================= */
+
+.cart-summary {
+  width: 100%;
+  max-width: none;
+  margin: 22px 0 0;
+  padding: 15px 5px;
+  background: transparent;
+  border-radius: 0;
+  box-shadow: none;
+  text-align: right;
+}
+
+.grand-total {
+  color: #176b36 !important;
+  font-size: 24px;
+  margin: 10px 0;
+}
+
+/* =========================
+   TABLET RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+  .cart-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+  }
+
+  .cart-card {
+    padding: 17px 12px;
+  }
+
+  .cart-heading {
+    font-size: 29px;
+  }
+}
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+  .cart-page {
+    padding: 20px 12px;
+  }
+
+  .cart-header {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .cart-heading {
+    font-size: 23px;
+  }
+
+  .clear-cart-btn {
+    padding: 9px 13px;
+    font-size: 13px;
+  }
+
+  .cart-container {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .cart-card {
+    padding: 18px 12px;
+  }
+
+  .cart-card h2 {
+    font-size: 19px;
+  }
+
+  .grand-total {
+    font-size: 21px;
+  }
+
+  .cart-summary {
+    text-align: center;
+  }
+
+  .empty-cart h2 {
+    font-size: 20px;
+  }
+}
+
+/* NAVBAR RESPONSIVE */
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .nav-links {
+    justify-content: center;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-link {
+    font-size: 14px;
+  }
+
+  .nav-tagline {
+    font-size: 12px;
+  }
+}
