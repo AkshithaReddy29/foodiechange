@@ -1,0 +1,122 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.orders-page {
+  min-height: 100vh;
+  padding: 40px 7%;
+  background: #f5fff5;
+  font-family: Arial, sans-serif;
+}
+
+.orders-page h1 {
+  text-align: center;
+  color: #176b36;
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.orders-page > p {
+  text-align: center;
+  color: #666;
+  font-size: 16px;
+  margin-bottom: 35px;
+}
+
+.empty-orders {
+  background: white;
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 50px 25px;
+  text-align: center;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.empty-orders h2 {
+  color: #176b36;
+  font-size: 25px;
+  margin-bottom: 15px;
+}
+
+.empty-orders p {
+  color: #777;
+  font-size: 16px;
+}
+
+.order-card {
+  background: white;
+  max-width: 750px;
+  margin: 25px auto;
+  padding: 25px;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  border-left: 5px solid #176b36;
+}
+
+.order-card h3 {
+  color: #176b36;
+  font-size: 21px;
+  margin-bottom: 15px;
+}
+
+.order-card > p {
+  color: #666;
+  font-size: 15px;
+  margin-bottom: 15px;
+}
+
+.order-card > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 5px;
+  border-bottom: 1px solid #eee;
+}
+
+.order-card > div p {
+  color: #444;
+  font-size: 15px;
+}
+
+.order-card > div p:last-child {
+  color: #176b36;
+  font-weight: bold;
+}
+
+.order-card h3:last-of-type {
+  text-align: right;
+  margin-top: 20px;
+  color: #176b36;
+}
+
+.order-card > p:last-child {
+  background: #e6f7eb;
+  color: #176b36;
+  padding: 12px;
+  border-radius: 8px;
+  text-align: center;
+  font-weight: bold;
+  margin-top: 15px;
+}
+
+@media (max-width: 600px) {
+  .orders-page {
+    padding: 25px 4%;
+  }
+
+  .orders-page h1 {
+    font-size: 27px;
+  }
+
+  .order-card {
+    padding: 18px;
+  }
+
+  .order-card > div p {
+    font-size: 13px;
+  }
+}

@@ -1,0 +1,219 @@
+
+.nonveg-label {
+  display: inline-block;
+  background: #ffe0d5;
+  color: #a51d1d;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.nonveg-hero h1 {
+  font-size: 38px;
+  margin: 18px 0;
+  color: white;
+}
+
+.nonveg-hero p {
+  max-width: 550px;
+  line-height: 1.7;
+  font-size: 16px;
+  color: #ffe8e8;
+}
+
+.nonveg-shop-btn {
+  display: inline-block;
+  margin-top: 22px;
+  padding: 13px 24px;
+  background: #ffb347;
+  color: #4a1010;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: 700;
+  transition: 0.3s;
+}
+
+.nonveg-shop-btn:hover {
+  background: white;
+  transform: translateY(-3px);
+}
+
+/* PRODUCTS SECTION */
+.nonveg-products {
+  padding: 25px 6%;
+}
+
+.nonveg-heading {
+  text-align: center;
+  margin-bottom: 35px;
+}
+
+.nonveg-heading span {
+  color: #b22222;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.nonveg-heading h2 {
+  color: #292929;
+  font-size: 30px;
+  margin: 12px 0;
+}
+
+.nonveg-heading p {
+  color: #777;
+}
+
+/* FOOD GRID */
+.nonveg-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 28px;
+}
+
+/* FOOD CARD */
+.nonveg-card {
+  background: white;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 5px 18px rgba(0, 0, 0, 0.10);
+  transition: 0.3s ease;
+}
+
+.nonveg-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 25px rgba(178, 34, 34, 0.18);
+}
+
+/* FOOD IMAGE */
+.nonveg-image {
+  height: 200px;
+  position: relative;
+  overflow: hidden;
+}
+
+.nonveg-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+.nonveg-card:hover .nonveg-image img {
+  transform: scale(1.06);
+}
+
+/* RATING */
+.nonveg-rating {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: white;
+  color: #333;
+  padding: 7px 10px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* FOOD DETAILS */
+.nonveg-details {
+  padding: 17px;
+}
+
+.nonveg-details h3 {
+  color: #292929;
+  font-size: 20px;
+  margin-bottom: 9px;
+}
+
+.nonveg-details p {
+  color: #777;
+  font-size: 14px;
+  line-height: 1.6;
+  min-height: 45px;
+}
+
+/* PRICE AND BUTTON */
+.nonveg-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15px;
+}
+
+.nonveg-bottom h4 {
+  color: #b22222;
+  font-size: 22px;
+}
+
+.nonveg-bottom button {
+  background: #b22222;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.nonveg-bottom button:hover {
+  background: #7f0000;
+}
+
+/* FOOTER */
+.nonveg-footer {
+  background: #351010;
+  color: white;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.nonveg-footer h2 {
+  margin-bottom: 10px;
+}
+
+.nonveg-footer p {
+  margin: 7px 0;
+  color: #f5dada;
+  font-size: 14px;
+}
+
+/* TABLET */
+@media (max-width: 768px) {
+  .nonveg-hero {
+    padding: 40px 6%;
+  }
+
+  .nonveg-hero h1 {
+    font-size: 30px;
+  }
+
+  .nonveg-products {
+    padding: 40px 4%;
+  }
+
+  .nonveg-heading h2 {
+    font-size: 25px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 480px) {
+  .nonveg-hero h1 {
+    font-size: 25px;
+  }
+
+  .nonveg-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .nonveg-image {
+    height: 210px;
+  }
+}
