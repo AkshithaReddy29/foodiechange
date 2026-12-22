@@ -1,31 +1,17 @@
 
-// Importing React to create the Deserts component
 import React from "react";
-
-// useDispatch is used to send actions to the Redux store
 import { useDispatch } from "react-redux";
-
-// Importing addToCart action to add desserts to the shopping cart
 import { addToCart } from "./CartSlice";
-
-// Importing CSS file to apply styling to the Desserts page
 import "./Veg.css";
-
-// Importing toast to display notification messages
 import { toast } from "react-toastify";
 
-// Deserts component: Displays all available dessert items
 function Deserts() {
-
-  // useDispatch creates a function to send actions to Redux
   const dispatch = useDispatch();
 
-  // Creating an array containing dessert details
-  // Each object represents one dessert with its name, price, rating, description and image
   const deserts = [
     {
       name: "Chocolate Cake",
-      price: 1,
+      price: 180,
       rating: "4.9 ⭐",
       description: "Rich and delicious chocolate cake.",
       image: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600"
@@ -81,69 +67,46 @@ function Deserts() {
     }
   ];
 
-  // return() displays the Desserts page in the browser
   return (
     <div className="veg-page">
 
       {/* DESSERTS MENU */}
-      {/* Main section containing all available dessert products */}
       <section className="products">
 
-        {/* Heading section of the Desserts page */}
         <div className="veg-heading">
           <span>OUR DESSERTS MENU</span>
           <h2>Explore Our Delicious Desserts</h2>
           <p>Enjoy our sweet and tasty treats!</p>
         </div>
 
-        {/* product-grid arranges dessert cards in a grid layout */}
         <div className="product-grid">
 
-          {/* map() loops through the deserts array */}
-          {/* Creates an individual product card for each dessert */}
           {deserts.map((dessert) => (
-            // key uniquely identifies each dessert card in React
             <div className="product-card" key={dessert.name}>
 
-              {/* Displays the dessert image and its rating */}
               <div className="veg-image">
-
-                {/* Displays the image of the dessert */}
-                {/* src specifies the image URL and alt provides alternative text */}
                 <img
                   src={dessert.image}
                   alt={dessert.name}
                 />
 
-                {/* Displays the rating of the dessert */}
                 <span className="veg-rating">
                   {dessert.rating}
                 </span>
               </div>
 
-              {/* Contains dessert name, description and price */}
               <div className="veg-details">
 
-                {/* Displays the dessert name */}
                 <h3>{dessert.name}</h3>
 
-                {/* Displays the dessert description */}
                 <p>{dessert.description}</p>
 
-                {/* Displays price and Add to Cart button */}
                 <div className="veg-bottom">
 
-                  {/* Displays the price of the dessert */}
                   <h4>₹{dessert.price}</h4>
 
-                  {/* Button used to add the selected dessert to the cart */}
                   <button
                     className="add-cart-btn"
-
-                    // onClick executes the function when the button is clicked
-                    // dispatch sends the addToCart action to Redux
-                    // ...dessert copies all dessert details
-                    // id creates a unique identifier for the dessert
                     onClick={() => {
                       dispatch(
                         addToCart({
@@ -152,7 +115,6 @@ function Deserts() {
                         })
                       );
 
-                      // Displays a success notification after adding the dessert
                       toast.success(
                         `${dessert.name} added to cart!`
                       );
@@ -174,5 +136,4 @@ function Deserts() {
   );
 }
 
-// Exporting Deserts component so it can be imported and used in App.jsx
 export default Deserts;

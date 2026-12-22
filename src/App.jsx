@@ -1,4 +1,5 @@
 
+<<<<<<< HEAD
 // Importing CSS file to apply styling to the App component
 import "./App.css";
 
@@ -9,16 +10,25 @@ import "./App.css";
 // Route: Defines a particular URL and its corresponding component
 // Routes: Holds all the routes of the website
 // Link: Creates navigation links without reloading the page
+=======
+import "./App.css";
+
+>>>>>>> origin/main
 import {
   BrowserRouter,
   NavLink,
   Navigate,
   Route,
   Routes,
+<<<<<<< HEAD
   Link,
 } from "react-router-dom";
 
 // Importing different page components of the FoodieChange website
+=======
+} from "react-router-dom";
+
+>>>>>>> origin/main
 import Home from "./Home";
 import Veg from "./Veg";
 import Nonveg from "./Nonveg";
@@ -26,6 +36,7 @@ import Deserts from "./Deserts";
 import Cart from "./Cart";
 import Orders from "./Orders";
 
+<<<<<<< HEAD
 // useSelector is used to access data stored in the Redux store
 import { useSelector } from "react-redux";
 
@@ -43,18 +54,32 @@ function App() {
 
   // Get cart items from Redux
   // useSelector retrieves cart items from the global Redux store
+=======
+import { useSelector } from "react-redux";
+
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
+
+function App() {
+
+  // Get cart items from Redux
+>>>>>>> origin/main
   const cartItems = useSelector(
     (globalState) => globalState.cart.items
   );
 
   // Calculate total quantity of food items
+<<<<<<< HEAD
   // reduce() adds the quantity of every item in the cart
   // This value is displayed beside the Cart navigation link
+=======
+>>>>>>> origin/main
   const cartCount = cartItems.reduce(
     (total, item) => total + item.quantity,
     0
   );
 
+<<<<<<< HEAD
   // Retrieve logged-in user details from localStorage
   // JSON.parse converts the stored JSON string into a JavaScript object
   let user = JSON.parse(localStorage.getItem("loggedInUser"));
@@ -78,6 +103,15 @@ function App() {
         <nav className="navbar">
 
           {/* Website logo and brand name */}
+=======
+  return (
+    <BrowserRouter>
+      <div className="app-container">
+
+        {/* Navigation Bar */}
+        <nav className="navbar">
+
+>>>>>>> origin/main
           <div className="logo">
             <span className="logo-icon">🍽️</span>
             <h2>
@@ -85,11 +119,16 @@ function App() {
             </h2>
           </div>
 
+<<<<<<< HEAD
           {/* Navigation links allow users to move between website pages */}
           <div className="nav-links">
 
             {/* NavLink navigates to the Home page */}
             {/* isActive checks whether the current page is active */}
+=======
+          <div className="nav-links">
+
+>>>>>>> origin/main
             <NavLink
               to="/home"
               className={({ isActive }) =>
@@ -99,7 +138,10 @@ function App() {
               Home
             </NavLink>
 
+<<<<<<< HEAD
             {/* Navigation link for Vegetarian food items */}
+=======
+>>>>>>> origin/main
             <NavLink
               to="/veg"
               className={({ isActive }) =>
@@ -109,7 +151,10 @@ function App() {
               Veg
             </NavLink>
 
+<<<<<<< HEAD
             {/* Navigation link for Non-Vegetarian food items */}
+=======
+>>>>>>> origin/main
             <NavLink
               to="/nonveg"
               className={({ isActive }) =>
@@ -119,7 +164,10 @@ function App() {
               Non-Veg
             </NavLink>
 
+<<<<<<< HEAD
             {/* Navigation link for Desserts */}
+=======
+>>>>>>> origin/main
             <NavLink
               to="/deserts"
               className={({ isActive }) =>
@@ -129,8 +177,11 @@ function App() {
               Deserts
             </NavLink>
 
+<<<<<<< HEAD
             {/* Cart navigation link */}
             {/* Displays the total quantity of items added to the cart */}
+=======
+>>>>>>> origin/main
             <NavLink
               to="/cart"
               className={({ isActive }) =>
@@ -140,6 +191,7 @@ function App() {
               🛒 Cart ({cartCount})
             </NavLink>
 
+<<<<<<< HEAD
             {/* Navigation link for creating a new user account */}
             <NavLink
               to="/register"
@@ -169,6 +221,8 @@ function App() {
             )}
 
             {/* Navigation link for viewing previously placed orders */}
+=======
+>>>>>>> origin/main
             <NavLink
               to="/orders"
               className={({ isActive }) =>
@@ -180,6 +234,7 @@ function App() {
 
           </div>
 
+<<<<<<< HEAD
         </nav>
 
         {/* Website Pages */}
@@ -189,11 +244,24 @@ function App() {
 
             {/* Default route: Redirects the root URL to the Home page */}
             {/* replace prevents the previous URL from remaining in history */}
+=======
+          <div className="nav-tagline">
+            Fresh Food, Happy Life ❤️
+          </div>
+
+        </nav>
+
+        {/* Website Pages */}
+        <main>
+          <Routes>
+
+>>>>>>> origin/main
             <Route
               path="/"
               element={<Navigate to="/home" replace />}
             />
 
+<<<<<<< HEAD
             {/* Displays Home component when URL is /home */}
             <Route path="/home" element={<Home />} />
 
@@ -220,6 +288,20 @@ function App() {
 
             {/* Wildcard route: Handles URLs that do not match any defined route */}
             {/* Redirects unknown URLs to the Home page */}
+=======
+            <Route path="/home" element={<Home />} />
+
+            <Route path="/veg" element={<Veg />} />
+
+            <Route path="/nonveg" element={<Nonveg />} />
+
+            <Route path="/deserts" element={<Deserts />} />
+
+            <Route path="/cart" element={<Cart />} />
+
+            <Route path="/orders" element={<Orders />} />
+
+>>>>>>> origin/main
             <Route
               path="*"
               element={<Navigate to="/home" replace />}
@@ -231,11 +313,14 @@ function App() {
       </div>
 
       {/* Toast Notifications */}
+<<<<<<< HEAD
       {/* ToastContainer displays success, error and other notification messages */}
       {/* position: Displays notifications at the top-right corner */}
       {/* autoClose: Automatically closes notifications after 2000 milliseconds */}
       {/* theme: Applies colored notification styling */}
       {/* newestOnTop: Displays the latest notification first */}
+=======
+>>>>>>> origin/main
       <ToastContainer
         position="top-right"
         autoClose={2000}
@@ -247,5 +332,9 @@ function App() {
   );
 }
 
+<<<<<<< HEAD
 // Exporting App component so it can be imported and rendered in main.jsx
 export default App;
+=======
+export default App;
+>>>>>>> origin/main

@@ -1,20 +1,20 @@
-import React from "react"; // Imports the React library to create React components.
-import { useDispatch } from "react-redux"; // Imports useDispatch to send actions to the Redux store.
-import { addToCart } from "./CartSlice"; // Imports the addToCart action from CartSlice.
-import { toast } from "react-toastify"; // Imports toast to display notification messages.
-import "./Nonveg.css"; // Imports CSS styles for the Non-Vegetarian page.
 
-function Nonveg() { // Defines the Nonveg component.
-  const dispatch = useDispatch(); // Creates dispatch to send actions to the Redux store.
+import React from "react";
+import { useDispatch } from "react-redux";
+import { addToCart } from "./CartSlice";
+import { toast } from "react-toastify";
+import "./Nonveg.css";
 
-  // Stores all non-vegetarian food details in an array.
+function Nonveg() {
+  const dispatch = useDispatch();
+
   const foods = [
     {
-      name: "Chicken Curry", // Name of the food item.
-      price: 220, // Price of the food item.
-      rating: "4.8 ⭐", // Customer rating of the food item.
-      description: "Delicious spicy chicken curry.", // Short description of the food.
-      image: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_300%2Ch_300%2Ce_grayscale%2Cc_fit/FOOD_CATALOG/IMAGES/CMS/2025/7/2/a21c3f0e-eccb-42a2-9802-afb9cc1ca1ab_fc199cfe-edc0-4077-b562-b573aeaccd20.jpg" // Image URL of the food.
+      name: "Chicken Curry",
+      price: 220,
+      rating: "4.8 ⭐",
+      description: "Delicious spicy chicken curry.",
+      image: "https://media-assets.swiggy.com/swiggy/image/upload/fl_lossy%2Cf_auto%2Cq_auto%2Cw_300%2Ch_300%2Ce_grayscale%2Cc_fit/FOOD_CATALOG/IMAGES/CMS/2025/7/2/a21c3f0e-eccb-42a2-9802-afb9cc1ca1ab_fc199cfe-edc0-4077-b562-b573aeaccd20.jpg"
     },
     {
       name: "Chicken Biryani",
@@ -138,68 +138,54 @@ function Nonveg() { // Defines the Nonveg component.
   ];
 
   return (
-    // Main container of the Non-Vegetarian page.
     <div className="nonveg-page">
 
-      {/* Hero section of the Non-Vegetarian page. */}
       <section className="nonveg-hero">
       </section>
 
-      {/* Section that displays all non-vegetarian food items. */}
       <section className="nonveg-products" id="nonveg-products">
 
-        {/* Heading and description of the menu section. */}
         <div className="nonveg-heading">
           <span>OUR NON-VEGETARIAN MENU</span>
           <h2>Explore Our Delicious Dishes</h2>
           <p>Discover your favourite non-vegetarian meals.</p>
         </div>
 
-        {/* Grid container used to display the food cards. */}
         <div className="nonveg-grid">
 
-          {/* map() loops through the foods array and creates a card for each food item. */}
           {foods.map((food) => (
-            // Each food card uses the food name as its unique key.
             <div className="nonveg-card" key={food.name}>
 
-              {/* Displays the food image and its rating. */}
               <div className="nonveg-image">
                 <img
-                  src={food.image} // Displays the image using the URL stored in the food object.
-                  alt={food.name} // Provides alternative text for the image.
-                  loading="lazy" // Loads the image when it is needed on the page.
+                  src={food.image}
+                  alt={food.name}
+                  loading="lazy"
                 />
 
-                {/* Displays the rating of the food item. */}
                 <span className="nonveg-rating">
                   {food.rating}
                 </span>
               </div>
 
-              {/* Displays the food name, description, price and cart button. */}
               <div className="nonveg-details">
                 <h3>{food.name}</h3>
 
                 <p>{food.description}</p>
 
-                {/* Displays the price and Add to Cart button. */}
                 <div className="nonveg-bottom">
                   <h4>₹{food.price}</h4>
 
-                  {/* Button used to add the selected food item to the cart. */}
                   <button
                     className="add-cart-btn"
                     onClick={() => {
-                      // Sends the selected food details to the Redux cart.
                       dispatch(
                         addToCart({
-                          ...food, // Copies all properties of the selected food object.
-                          id: "nonveg-" + food.name // Creates a unique ID for the non-vegetarian item.
+                          ...food,
+                          id: "nonveg-" + food.name
                         })
                       );
 
-                      // Displays a success notification after adding the item.
                       toast.success(
                         `${food.name} added to cart!`
                       );
@@ -217,7 +203,6 @@ function Nonveg() { // Defines the Nonveg component.
         </div>
       </section>
 
-      {/* Footer section displayed at the bottom of the page. */}
       <footer className="nonveg-footer">
         <h2>🍽️ FoodieHub</h2>
         <p>Fresh Food, Happy Life ❤️</p>
@@ -228,5 +213,4 @@ function Nonveg() { // Defines the Nonveg component.
   );
 }
 
-// Exports the Nonveg component so it can be imported and used in other files.
 export default Nonveg;

@@ -1,20 +1,20 @@
-import React from "react"; // Imports the React library.
-import { useDispatch } from "react-redux"; // Imports useDispatch to send actions to the Redux store.
-import { addToCart } from "./CartSlice"; // Imports the addToCart action from CartSlice.
-import { toast } from "react-toastify"; // Imports toast to display notification messages.
-import "./Veg.css"; // Imports CSS styles for the Vegetarian page.
 
-function Veg() { // Defines the Veg component.
-  const dispatch = useDispatch(); // Creates dispatch to send actions to the Redux store.
+import React from "react";
+import { useDispatch } from "react-redux";
+import { addToCart } from "./CartSlice";
+import { toast } from "react-toastify";
+import "./Veg.css";
 
-  // Stores all vegetarian food details in an array.
+function Veg() {
+  const dispatch = useDispatch();
+
   const vegetables = [
     {
-      name: "Paneer Butter Masala", // Name of the food item.
-      price: 180, // Price of the food item.
-      rating: "4.8 ⭐", // Customer rating of the food item.
-      description: "Creamy paneer cooked in rich tomato gravy.", // Short description of the food.
-      image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600" // Image URL of the food.
+      name: "Paneer Butter Masala",
+      price: 180,
+      rating: "4.8 ⭐",
+      description: "Creamy paneer cooked in rich tomato gravy.",
+      image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600"
     },
     {
       name: "Veg Biryani",
@@ -138,52 +138,39 @@ function Veg() { // Defines the Veg component.
   ];
 
   return (
-    // Main container of the Vegetarian page.
     <div className="website">
-      {/* Section that displays all vegetarian food items. */}
       <section className="products" id="products">
 
-        {/* Heading and description of the vegetarian menu. */}
         <div className="veg-heading">
           <span>OUR VEGETARIAN MENU</span>
           <h2>Explore Our Delicious Dishes</h2>
           <p>Discover your favourite vegetarian meals.</p>
         </div>
 
-        {/* Grid container used to display the food cards. */}
         <div className="product-grid">
 
-          {/* map() loops through the vegetables array and creates a card for each item. */}
           {vegetables.map((veg, index) => (
-            // Creates an individual food card. The index is used as its key.
             <div className="product-card" key={index}>
 
-              {/* Displays the food image and rating. */}
               <div className="veg-image">
-                <img src={veg.image} alt={veg.name} /> {/* Displays the food image and its alternative text. */}
+                <img src={veg.image} alt={veg.name} />
                 <span className="veg-rating">
-                  {veg.rating} {/* Displays the food rating. */}
+                  {veg.rating}
                 </span>
               </div>
 
-              {/* Displays the food name, description, price and button. */}
               <div className="veg-details">
-                <h3>{veg.name}</h3> {/* Displays the food name. */}
+                <h3>{veg.name}</h3>
 
-                <p>{veg.description}</p> {/* Displays the food description. */}
+                <p>{veg.description}</p>
 
-                {/* Displays the price and Add to Cart button. */}
                 <div className="veg-bottom">
-                  <h4>₹{veg.price}</h4> {/* Displays the food price in Indian Rupees. */}
+                  <h4>₹{veg.price}</h4>
 
-                  {/* Button used to add the selected food item to the cart. */}
                   <button
                     className="add-cart-btn"
                     onClick={() => {
-                      // Sends the selected vegetarian food item to the Redux store.
                       dispatch(addToCart(veg));
-
-                      // Displays a success notification after adding the food item.
                       toast.success(
                         `${veg.name} added to cart!`
                       );
@@ -200,7 +187,6 @@ function Veg() { // Defines the Veg component.
         </div>
       </section>
 
-      {/* Footer section displayed at the bottom of the page. */}
       <footer className="veg-footer">
         <h2>🍽️ FoodieHub</h2>
         <p>Fresh Food, Happy Life ❤️</p>
@@ -211,5 +197,4 @@ function Veg() { // Defines the Veg component.
   );
 }
 
-// Exports the Veg component so it can be imported and used in other files.
 export default Veg;
