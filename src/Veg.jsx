@@ -17,12 +17,12 @@ function Veg() {
       image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600"
     },
     {
-      name: "Veg Biryani",
-      price: 160,
-      rating: "4.7 ⭐",
-      description: "Aromatic rice cooked with fresh vegetables.",
-      image: "https://images.unsplash.com/photo-1596797038530-2c107229654b?w=600"
-    },
+  name: "Veg Biryani",
+  price: 160,
+  rating: "4.7 ⭐",
+  description: "Aromatic rice cooked with fresh vegetables.",
+  image: "https://restoboxmauritius.com/assets/uploads/menus/menu_20260407_214122_81b9aa03.png"
+},
     {
       name: "Masala Dosa",
       price: 90,
@@ -65,33 +65,26 @@ function Veg() {
       description: "Crispy vegetable patty with fresh toppings.",
       image: "https://images.unsplash.com/photo-1520072959219-c595dc870360?w=600"
     },
-    {
-      name: "Dal Makhani",
-      price: 140,
-      rating: "4.7 ⭐",
-      description: "Rich and creamy black lentils cooked with spices.",
-      image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?w=600"
-    },
-    {
-      name: "Palak Paneer",
-      price: 170,
-      rating: "4.8 ⭐",
-      description: "Soft paneer cubes in delicious spinach gravy.",
-      image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600"
-    },
-    {
-      name: "Aloo Paratha",
-      price: 80,
-      rating: "4.6 ⭐",
-      description: "Stuffed potato paratha served with curd.",
-      image: "https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600"
-    },
+   {
+  name: "Palak Paneer",
+  price: 170,
+  rating: "4.8 ⭐",
+  description: "Soft paneer cubes in delicious spinach gravy.",
+  image: "https://www.chatpatidelhi.com/images/Tadka%20Marke/Palak%20Paneeer.png"
+},
+{
+  name: "Aloo Paratha",
+  price: 80,
+  rating: "4.6 ⭐",
+  description: "Stuffed potato paratha served with curd.",
+  image: "https://commons.wikimedia.org/wiki/Special:FilePath/Aloo%20parata.jpg"
+},
     {
       name: "Veg Manchurian",
       price: 150,
       rating: "4.7 ⭐",
       description: "Crispy vegetable balls tossed in spicy sauce.",
-      image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=600"
+      image: "https://commons.wikimedia.org/wiki/Special:FilePath/Manchurian.jpg"
     },
     {
       name: "Hakka Noodles",
@@ -108,32 +101,32 @@ function Veg() {
       image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?w=600"
     },
     {
-      name: "Mushroom Masala",
-      price: 180,
-      rating: "4.6 ⭐",
-      description: "Fresh mushrooms cooked in flavorful masala.",
-      image: "https://images.unsplash.com/photo-1505576399273-565b52d4ac71?w=600"
-    },
+  name: "Mushroom Masala",
+  price: 180,
+  rating: "4.6 ⭐",
+  description: "Fresh mushrooms cooked in flavorful masala.",
+  image: "https://priyafoods.com/cdn/shop/files/MUSHROOM_2.jpg?v=1705735027"
+},
     {
       name: "Kadai Paneer",
       price: 190,
       rating: "4.8 ⭐",
       description: "Paneer cooked with capsicum and Indian spices.",
-      image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?w=600"
+     image: "https://commons.wikimedia.org/wiki/Special:FilePath/Kadai%20Paneer.JPG"
     },
     {
       name: "Idli Sambar",
       price: 70,
       rating: "4.6 ⭐",
       description: "Soft steamed idlis served with hot sambar.",
-      image: "https://images.unsplash.com/photo-1589301760014-d929f3979dbc?w=600"
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/%22Authentic%20Idly%20Sambhar%22.jpg"
     },
     {
       name: "Spring Rolls",
       price: 120,
       rating: "4.5 ⭐",
       description: "Crispy rolls stuffed with seasoned vegetables.",
-      image: "https://images.unsplash.com/photo-1544025162-d76694265947?w=600"
+    image: "https://commons.wikimedia.org/wiki/Special:FilePath/VegetableSpringRolls.JPG"
     }
   ];
 

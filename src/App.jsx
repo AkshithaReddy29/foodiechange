@@ -128,7 +128,7 @@ function App() {
                 isActive ? "nav-link active" : "nav-link"
               }
             >
-              Register
+              Sign up
             </NavLink>
 
             {/* Displaying user details and Logout button if logged in */}

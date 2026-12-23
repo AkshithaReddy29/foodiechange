@@ -1,69 +1,127 @@
-import React from 'react' // Imports the React library.
+import React, { useState } from "react";
+import { useForm } from "react-hook-form";
 
-import { useForm } from "react-hook-form"; // Imports useForm to manage form data and validation.
+function Register() {
 
-function Register() { // Defines the Register component.
-  // Destructures register, handleSubmit and reset functions from useForm.
   const { register, handleSubmit, reset } = useForm();
+  const [showForm, setShowForm] = useState(false);
 
-  // Function that handles the registration process.
   let registerLogics = (userdata) => {
-    // Gets the existing users from local storage. If no users exist, creates an empty array.
     let users = JSON.parse(localStorage.getItem("users")) || [];
-
-    // Adds the new user's details to the existing users array.
     users.push(userdata);
 
-    // Saves the updated users array in local storage as a JSON string.
     localStorage.setItem("users", JSON.stringify(users));
-    alert("Registration successful!"); // Displays a registration success message.
-    reset(); // Clears all the form fields after successful registration.
+
+    alert("Registration successful!");
+    reset();
+    setShowForm(false);
   };
-  
-       return (
-    <>
-      {/* Form that collects the user's registration details. */}
-      <form onSubmit={handleSubmit(registerLogics)}>
-        {/* Input field for the user's name. */}
-        <input
-          type="text"
-          placeholder="Enter User name"
-          {...register("name", { required: true })} // Registers the name field and makes it required.
-        />
-        <br></br>
 
-        {/* Input field for the user's password. */}
-        <input
-          type="password"
-          placeholder="Enter Password"
-          {...register("password", { required: true })} // Registers the password field and makes it required.
-        />
-        <br></br>
+  return (
+    <div style={{
+      minHeight: "80vh",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      background: "#fff7ed"
+    }}>
 
-        {/* Input field for the user's email address. */}
-        <input
-          type="email"
-          placeholder="Enter Email Address"
-          {...register("email", { required: true })} // Registers the email field and makes it required.
-        />
-        <br></br>
+      <div style={{
+        width: "350px",
+        padding: "30px",
+        background: "white",
+        borderRadius: "15px",
+        boxShadow: "0 4px 15px #ccc",
+        textAlign: "center"
+      }}>
 
-        {/* Input field for the user's phone number. */}
-        <input
-          type="number"
-          placeholder="Phone Number"
-          {...register("phone", { required: true })} // Registers the phone field and makes it required.
-        />
-        <br></br>
+        <h2 style={{ color: "#e65c00" }}>
+          🍽️ Welcome to FoodieChange!
+        </h2>
 
-        {/* Button that submits the registration form. */}
-        <button type="submit"> Register </button>
-      </form>
-    </>
+        {!showForm ? (
+          <>
+            <p>Are you a new user? Sign Up here!</p>
+
+            <button
+              onClick={() => setShowForm(true)}
+              style={{
+                background: "#e65c00",
+                color: "white",
+                padding: "12px 30px",
+                border: "none",
+                borderRadius: "8px",
+                cursor: "pointer"
+              }}
+            >
+              Sign Up
+            </button>
+          </>
+        ) : (
+          <>
+            <h3>Create Your Account</h3>
+
+            <form onSubmit={handleSubmit(registerLogics)}>
+
+              <input
+                type="text"
+                placeholder="Enter User name"
+                {...register("name", { required: true })}
+                style={inputStyle}
+              />
+
+              <input
+                type="password"
+                placeholder="Enter Password"
+                {...register("password", { required: true })}
+                style={inputStyle}
+              />
+
+              <input
+                type="email"
+                placeholder="Enter Email Address"
+                {...register("email", { required: true })}
+                style={inputStyle}
+              />
+
+              <input
+                type="number"
+                placeholder="Phone Number"
+                {...register("phone", { required: true })}
+                style={inputStyle}
+              />
+
+              <button type="submit" style={buttonStyle}>
+                Create Account
+              </button>
+
+            </form>
+          </>
+        )}
+
+      </div>
+    </div>
   );
-
-
 }
 
-// Exports the Register component so it can be used in other files.
+const inputStyle = {
+  width: "100%",
+  padding: "12px",
+  margin: "10px 0",
+  boxSizing: "border-box",
+  border: "1px solid #ccc",
+  borderRadius: "7px"
+};
+
+const buttonStyle = {
+  width: "100%",
+  padding: "12px",
+  marginTop: "10px",
+  background: "#e65c00",
+  color: "white",
+  border: "none",
+  borderRadius: "7px",
+  cursor: "pointer"
+};
+
 export default Register;

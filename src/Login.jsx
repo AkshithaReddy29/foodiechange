@@ -1,87 +1,143 @@
-
-// Importing React to create the Login component
 import React from "react";
-
-// Importing useForm to manage form inputs and form submission
 import { useForm } from "react-hook-form";
+import { useNavigate, Link } from "react-router-dom";
 
-// Importing useNavigate to navigate between website pages
-import { useNavigate } from "react-router-dom";
-
-// Login component handles user login functionality
 function Login() {
 
-  // useForm provides methods to register inputs, submit the form and reset form fields
+  // Managing login form inputs
   let { register, handleSubmit, reset } = useForm();
 
-  // useNavigate is used to navigate to another page after successful login
+  // Used to navigate between pages
   let navigate = useNavigate();
 
-  // loginLogics function handles the login process
-  // loginData contains the email and password entered by the user
+  // Function to check login details
   let loginLogics = (loginData) => {
 
-    // Retrieves registered user details from localStorage
-    // If no users are available, an empty array is assigned
+    // Getting registered users from localStorage
     const registeredUsers = JSON.parse(localStorage.getItem("users")) || [];
 
-    // Check the login data present in registered users or not
-    // find() searches for a user whose email and password match the entered details
+    // Checking email and password
     const validUser = registeredUsers.find(
       (user) =>
-        user.email === loginData.email && user.password === loginData.password,
+        user.email === loginData.email &&
+        user.password === loginData.password
     );
 
-    // Checks whether the entered login details are correct
+    // If login details are correct
     if (validUser) {
 
-      // Stores the logged-in user's details in localStorage
-      // JSON.stringify converts the user object into a JSON string
+      // Saving logged-in user details
       localStorage.setItem("loggedInUser", JSON.stringify(validUser));
 
-      // Navigates the user to the Veg page after successful login
+      // Moving to Veg page
       navigate("/veg");
 
-      // Refresh page
-      // Reloads the website to update the login status
+      // Refreshing website to update login status
       window.location.reload();
+
     } else {
 
-      // Displays an alert message when login details are incorrect
-      alert("login Faillllll Please wake up check code");
+      // Showing error message
+      alert("Invalid email or password. Please try again.");
+      reset();
     }
   };
 
-  // return() displays the Login form in the browser
   return (
-    <>
-      {/* Form submission is handled using handleSubmit from react-hook-form */}
-      <form onSubmit={handleSubmit(loginLogics)}>
 
-        {/* Email input field */}
-        {/* register connects the input field with react-hook-form */}
-        {/* required: true makes the email field mandatory */}
-        <input
-          type="email"
-          placeholder="Email"
-          {...register("email", { required: true })}
-        />
+    // Main container for login page
+    <div style={{
+      minHeight: "80vh",
+      display: "flex",
+      justifyContent: "center",
+      alignItems: "center",
+      background: "#fff7ed",
+      padding: "20px"
+    }}>
 
-        {/* Password input field */}
-        {/* register connects the password field with react-hook-form */}
-        {/* required: true makes the password field mandatory */}
-        <input
-          type="password"
-          placeholder="Password"
-          {...register("password", { required: true })}
-        />
+      {/* Login card */}
+      <div style={{
+        width: "350px",
+        padding: "30px",
+        background: "white",
+        borderRadius: "15px",
+        boxShadow: "0 4px 15px #ccc",
+        textAlign: "center"
+      }}>
 
-        {/* Submit button executes the login form submission */}
-        <button type="submit">Login</button>
-      </form>
-    </>
+        {/* Website welcome message */}
+        <h2 style={{ color: "#e65c00" }}>
+          🍽️ Welcome Back!
+        </h2>
+
+        <p style={{ color: "#666" }}>
+          Login to your FoodieChange account
+        </p>
+
+        {/* Login form */}
+        <form onSubmit={handleSubmit(loginLogics)}>
+
+          {/* Email input field */}
+          <input
+            type="email"
+            placeholder="Enter Email Address"
+            {...register("email", { required: true })}
+            style={inputStyle}
+          />
+
+          {/* Password input field */}
+          <input
+            type="password"
+            placeholder="Enter Password"
+            {...register("password", { required: true })}
+            style={inputStyle}
+          />
+
+          {/* Login submit button */}
+          <button type="submit" style={buttonStyle}>
+            Login
+          </button>
+
+        </form>
+
+        {/* Link for new users to open Sign Up page */}
+        <p style={{ marginTop: "20px", color: "#555" }}>
+          New user?{" "}
+          <Link
+            to="/register"
+            style={{ color: "#e65c00", fontWeight: "bold" }}
+          >
+            Sign Up here
+          </Link>
+        </p>
+
+      </div>
+    </div>
   );
 }
 
-// Exporting Login component so it can be imported and used in App.jsx
+// Common styling for input fields
+const inputStyle = {
+  width: "100%",
+  padding: "12px",
+  margin: "10px 0",
+  boxSizing: "border-box",
+  border: "1px solid #ccc",
+  borderRadius: "7px"
+};
+
+// Styling for Login button
+const buttonStyle = {
+  width: "100%",
+  padding: "12px",
+  marginTop: "10px",
+  background: "#e65c00",
+  color: "white",
+  border: "none",
+  borderRadius: "7px",
+  cursor: "pointer",
+  fontSize: "16px"
+};
+
+// Exporting Login component
 export default Login;
